@@ -161,6 +161,12 @@ The following platform-specific AsciiDoc packages are available:
 
   $ yum install asciidoc
 
+*openSUSE*::
+  AsciiDoc is included in the openSUSE package repositories. To install,
+  execute the following command:
+
+  $ zypper install asciidoc
+
 *Ubuntu / Debian*::
   AsciiDoc is included in Ubuntu / Debian package manager. To install,
   execute the following command:
