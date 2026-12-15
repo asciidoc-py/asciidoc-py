@@ -4,9 +4,9 @@ on: ['push', 'pull_request']
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
-      python-version: 3.7
+      python-version: 3.9
 
     steps:
       - uses: actions/checkout@v2
@@ -26,16 +26,10 @@ jobs:
 
   test:
     needs: lint
-    runs-on: ${{ matrix.runs-on || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python-version: [3.7, 3.8, 3.9, '3.10', 3.11]
-        include:
-          - python-version: 3.5
-            runs-on: ubuntu-20.04
-            trusted-host: "pypi.python.org pypi.org files.pythonhosted.org"
-          - python-version: 3.6
-            runs-on: ubuntu-20.04
+        python-version: [3.9, '3.10', 3.11, 3.12, 3.13, 3.14, 3.15]
 
     steps:
       - uses: actions/checkout@v2
@@ -45,8 +39,6 @@ jobs:
         if: "!endsWith(matrix.python-version, '-dev')"
         with:
           python-version: ${{ matrix.python-version }}
-        env:
-          PIP_TRUSTED_HOST: ${{ matrix.trusted-host }}
 
       - name: Set up Python ${{ matrix.python-version }} (deadsnakes)
         uses: deadsnakes/action@v2.1.1
@@ -84,7 +76,7 @@ jobs:
     needs: lint
     runs-on: windows-latest
     env:
-      python-version: 3.7
+      python-version: 3.9
 
     steps:
       - uses: actions/checkout@v2
@@ -99,15 +91,15 @@ jobs:
 
   make:
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v2
 
-      - name: Set up Python ${{ env.python-version }}
+      - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.7
+          python-version: 3.9
 
       - name: Install apt dependencies
         run: |
@@ -147,15 +139,15 @@ jobs:
 
   make-dist:
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v2
 
-      - name: Set up Python ${{ env.python-version }}
+      - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.7
+          python-version: 3.9
 
       - name: Install apt dependencies
         run: |
