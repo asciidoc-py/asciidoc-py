@@ -61,6 +61,14 @@ testcases = {
     # tests taken from
     # https://github.com/asciidoctor/asciidoctor/blob/main/test/attribute_list_test.rb
     "future": (
+        (
+            'link=https://example.org/?page=2,role=doc',
+            {
+                '0': 'link=https://example.org/?page=2,role=doc',
+                'link': 'https://example.org/?page=2',
+                'role': 'doc',
+            },
+        ),
         ('"ba\"zaar"', {'0': '"ba\"zaar"', '1': 'ba"zaar'}),
         ('name=\'', {'0': 'name=\'', 'name': '\''}),
         ('name=\'{val}', {'0': 'name=\'{val}', 'name': '\'{val}'}),
