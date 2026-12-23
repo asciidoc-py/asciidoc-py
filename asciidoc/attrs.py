@@ -64,7 +64,7 @@ def future_parse(s: str) -> dict:
         if char == ',' and not in_quotes:
             add_value()
             had_quotes = False
-        elif value and char == '=' and not in_quotes:
+        elif not key and value and char == '=' and not in_quotes:
             key = value
             value = ''
         elif not in_quotes and (char == '"' or char == "'") \
