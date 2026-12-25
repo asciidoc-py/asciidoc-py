@@ -59,4 +59,4 @@ To lint the codebase: `python3 -m flake8`
 AsciiDoc.py has the following types of tests:
 1. doctests: `python3 -m asciidoc.asciidoc --doctest`
 1. unit tests: `python3 -m pytest`
-1. integration tests: `python3 tests/testasciidoc.py`
+1. integration tests: `python3 tests/testasciidoc.py run`
