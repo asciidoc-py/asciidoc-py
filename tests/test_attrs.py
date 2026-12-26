@@ -1,3 +1,5 @@
+import warnings
+
 from asciidoc import attrs
 import pytest
 
@@ -141,6 +143,24 @@ testcases = {
         ),
     )
 }
+
+
+@pytest.mark.parametrize(
+    "input,expected",
+    (
+        (r'file\{bar}too\{1}', {'1': r'file\{bar}too\{1}'}),
+        (r'\{bar}?', {'1': r'\{bar}?'}),
+        (
+            r'\\{a},\\\{b},,x\t"quoted"',
+            {'1': r'\{a}', '2': r'\\{b}', '4': 'x\t"quoted"'},
+        ),
+    ),
+)
+def test_legacy_parse_escaped_braces(input, expected):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
+        assert attrs.legacy_parse(input) == expected
+    assert not caught
 
 
 @pytest.mark.parametrize(

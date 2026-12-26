@@ -104,6 +104,9 @@ def legacy_parse(s: str) -> dict:
                     or isinstance(v, int) or isinstance(v, float) or v is None):
                 raise Exception
     except Exception:
+        # Preserve backslash pairs, but escape an unpaired backslash before
+        # an opening brace when quoting attributes as Python strings.
+        s = re.sub(r'\\\\|\\(?=\{)', r'\\\\', s)
         s = s.replace('"', '\\"')
         s = s.split(',')
         s = ['"' + x.strip() + '"' for x in s]
