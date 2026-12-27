@@ -63,3 +63,23 @@ def test_ignore_attribute(input, expected):
     ]
     asciidoc.execute('asciidoc', options, [infile])
     assert outfile.getvalue() == expected
+
+
+@pytest.mark.parametrize(
+    'source,expected',
+    (
+        (
+            '[red]##r##[green]##g##[blue]##b##',
+            '<span class="red">r</span><span class="green">g</span>'
+            '<span class="blue">b</span>',
+        ),
+        ('a**b****c**d', 'a<strong>b</strong><strong>c</strong>d'),
+        (r'a\^b^c', 'a^b^c'),
+    ),
+)
+def test_unconstrained_quotes(source, expected):
+    outfile = io.StringIO()
+    options = [('--out-file', outfile), ('--no-header-footer', '')]
+    asciidoc.execute('asciidoc', options, [io.StringIO(source)])
+    paragraph = '<div class="paragraph"><p>{}</p></div>\r\n'
+    assert outfile.getvalue() == paragraph.format(expected)
