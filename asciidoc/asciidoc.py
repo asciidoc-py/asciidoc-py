@@ -219,8 +219,9 @@ def subs_quotes(text):
         # Unconstrained quotes prefix the tag name with a hash.
         if tag[0] == '#':
             tag = tag[1:]
-            # Unconstrained quotes can appear anywhere.
-            reo = re.compile(r'(?ms)(^|.)(\[(?P<attrlist>[^[\]]+?)\])?' +
+            # Only consume an optional escape. The next quote can start
+            # immediately after the previous one.
+            reo = re.compile(r'(?ms)(\\?)(\[(?P<attrlist>[^[\]]+?)\])?' +
                              r'(?:' + re.escape(lq) + r')' +
                              r'(?P<content>.+?)(?:' + re.escape(rq) + r')')
         else:
